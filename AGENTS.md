@@ -82,6 +82,36 @@ For each change, define a verification plan that matches that strategy. Generate
 - Remove stale code, outdated compatibility paths, and dead configuration when they no longer serve the current architecture.
 - Keep tests aligned with real behavior, especially when changing persisted schemas, message contracts, or recovery flows.
 
+### Writing Pull (Merge) Requests
+
+- When writing a PR clearly state:
+    - The observed problem, bug or requested feature
+    - The proposed solution in words
+    - The solution as implemented in code (high-level architecture)
+    - The tests (unit, integration etc) created to validate the solution and to validate that the solution completely covers the requested work
+
+- Do not include any extraneous information e.g.:
+    - "Generated with Claude Code"
+
+### Keep personal details out of the repository
+- Never put personal details in tracked files, commit messages, commit metadata, pull requests or issues: no real names, handles, assistant names, emails, phone numbers, chat or account IDs, domains, machine or runner names, host paths, deployment IDs, or copied chats, emails and logs. Use the placeholders and rules in `CONTRIBUTING.md` ("Personal details"), and summarize real incidents instead of copying them.
+- Before the first commit in a clone or worktree, run `git config core.hooksPath .githooks` and check that `git config user.email` is a GitHub noreply address.
+- Merge pull requests only with an account whose GitHub email is private; a merge made on GitHub is authored by the signed-in account.
+- Run `python3 scripts/check_personal_details.py` before every push. When it reports something, fix the detail. Add to `.personal-details-allowlist` only with the user's approval.
+- If a personal detail has already been pushed, stop and tell the user. Deleting it in a new commit leaves it in history; follow `docs/personal-details-cleanup.md` together with the user.
+
+### Check legal compliance
+- Ensure code and features adhere to all applicable US federal and state legal requirements for US deployments. Fix technical compliance gaps in code and flag required operational steps (such as registering a DMCA agent with the U.S. Copyright Office) to the user before launch.
+- When you notice code or a planned change that may violate European laws (such as GDPR or ePrivacy), warn the user clearly and log the finding in `TODO.md` under `Deferred work` (or the project's compliance log). Do not assume you should fix European-only issues automatically unless the user asks.
+- When auditing the codebase or touching signup, frontend assets, analytics, email, billing, or user uploads, check at minimum the 6 baseline legal risks documented in `docs/legal-compliance.md`:
+  1. Missing age gate at signup (COPPA — US)
+  2. Google Fonts or similar third-party assets loaded from external servers instead of self-hosted (GDPR — Europe; warn and log only)
+  3. Session replay recording user inputs without prior consent (CIPA — US / California)
+  4. Marketing emails missing an unsubscribe link or physical postal address (CAN-SPAM — US)
+  5. Subscription renewal terms not shown clearly next to the checkout button (California Automatic Renewal Law — US)
+  6. No registered DMCA designated agent and takedown notice path for user uploads (DMCA — US)
+- See `docs/legal-compliance.md` for the full checklist, expected actions, and logging format.
+
 ### Capture durable lessons in the right place
 - Convert repeated mistakes or tricky repo-specific constraints into documentation, tests, or automation.
 - Log repo-specific gotchas, unanticipated side effects, and the fixes or mitigations that resolved them in `GOTCHAS.md` so future work can learn from prior incidents.
@@ -127,7 +157,9 @@ Read relevant references first:
 - Read `README.md` for the current project overview, architecture, configuration, and testing notes.
 - Read `QUICKSTART.md` for the fastest working launch and invocation flow.
 - Read `TODO.md` for deferred architectural decisions and known follow-up work.
+- Read `CONTRIBUTING.md` for the rules on personal details and the checks that enforce them.
 - Read `GOTCHAS.md` for repo-specific lessons, failure patterns, and mitigations discovered during prior work.
+- Read `docs/legal-compliance.md` for US legal compliance requirements, European law warning rules, and the baseline legal-risk audit checklist.
 - Read relevant files in `plans/` when active work for the current change has already been outlined there.
 - Read relevant files in `docs/` when present for deeper design, operator, or subsystem documentation related to the area being changed.
 
